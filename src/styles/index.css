@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy: 29 74 121;
+    --color-orange: 235 141 47;
+    --color-green: 133 191 66;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #1D4A79;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(29, 74, 121, 0.18);
+    color: #112C48;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy/80;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+           transition-all duration-200 ease-out-soft focus-visible:outline-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-navy text-white shadow-soft hover:bg-navy-700 hover:shadow-lift active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-navy ring-1 ring-inset ring-navy-100 hover:ring-navy-200 hover:bg-navy-50;
+  }
+
+  .btn-orange {
+    @apply btn bg-orange text-white shadow-soft hover:bg-orange-500 active:scale-[0.98];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .bg-spotlight {
+    background-image: radial-gradient(
+      ellipse at 50% 40%,
+      rgba(29, 74, 121, 0.08) 0%,
+      rgba(29, 74, 121, 0) 60%
+    );
+  }
+}
